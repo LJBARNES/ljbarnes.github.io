@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Lachlan Barnes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Lachlan Barnes</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
+      <a href="gallery.html" class="active">Gallery</a>
+    </nav>
+  </div>
+</header>
+
+<div class="banner">
+  <div class="banner-img" style="background-image:url('images/J011625-472241.jpg'); background-position: center 30%;"></div>
+  <div class="wrap">
+    <h1>Gallery</h1>
+    <p>Radio galaxies from the EMU survey</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <p>Each image shows <span style="color:var(--accent)">radio emission</span> (orange through purple, brightest in yellow) overlaid on optical imaging from the DESI Legacy Surveys. The radio light traces jets and lobes powered by a supermassive black hole. The host galaxy usually sits between them. Click an image to enlarge it.</p>
+
+    <!-- To add an image: put it in /images and copy one <button> block.
+         data-full = big image, data-name = label, data-text = caption -->
+    <div class="gallery">
+      <button data-full="images/J011625-472241.jpg" data-name="J011625-472241"
+              data-text="A bent radio galaxy: a bright jet leads to a lobe below, with a second lobe to the upper right.">
+        <img src="images/J011625-472241-thumb.jpg" alt="Radio galaxy J011625-472241" loading="lazy">
+        <span class="cap">J011625-472241</span>
+      </button>
+      <button data-full="images/J164416-771550.jpg" data-name="J164416-771550"
+              data-text="A bright core with jets and lobes extending to the north and south.">
+        <img src="images/J164416-771550-thumb.jpg" alt="Radio galaxy J164416-771550" loading="lazy">
+        <span class="cap">J164416-771550</span>
+      </button>
+      <button data-full="images/J192605-574017.jpg" data-name="J192605-574017"
+              data-text="Bright inner structure surrounded by faint, curving outer emission.">
+        <img src="images/J192605-574017-thumb.jpg" alt="Radio galaxy J192605-574017" loading="lazy">
+        <span class="cap">J192605-574017</span>
+      </button>
+      <button data-full="images/J235904-605458.jpg" data-name="J235904-605458"
+              data-text="Compact bright ends joined by a broad bridge of faint emission stretching across the field.">
+        <img src="images/J235904-605458-thumb.jpg" alt="Radio galaxy J235904-605458" loading="lazy">
+        <span class="cap">J235904-605458</span>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <p class="muted small">Radio data: EMU survey, ASKAP. Optical imaging: DESI Legacy Imaging Surveys. Want to know what you're looking at? See <a href="research.html">the anatomy of a radio galaxy</a>.</p>
+  </section>
+</main>
+
+<!-- Lightbox (enlarged view) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <button class="lb-btn lb-close" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="">
+  <div class="lb-cap"><strong id="lb-name"></strong><br><span id="lb-text"></span></div>
+  <button class="lb-btn lb-next" aria-label="Next">›</button>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lachlan Barnes</span>
+    <span><a href="index.html">Home</a> · <a href="mailto:lachlan.barnes@mq.edu.au">Email</a></span>
+  </div>
+</footer>
+
+<script>
+  var items = Array.prototype.slice.call(document.querySelectorAll('.gallery button'));
+  var box = document.getElementById('lightbox'), current = 0;
+  function show(i) {
+    current = (i + items.length) % items.length;
+    var b = items[current];
+    document.getElementById('lb-img').src = b.dataset.full;
+    document.getElementById('lb-img').alt = 'Radio galaxy ' + b.dataset.name;
+    document.getElementById('lb-name').textContent = b.dataset.name;
+    document.getElementById('lb-text').textContent = b.dataset.text;
+    box.classList.add('open');
+  }
+  function close() { box.classList.remove('open'); }
+  items.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+  box.querySelector('.lb-close').onclick = close;
+  box.querySelector('.lb-prev').onclick = function () { show(current - 1); };
+  box.querySelector('.lb-next').onclick = function () { show(current + 1); };
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  // Links like gallery.html#2 (from the Research page) open that image straight away
+  var n = parseInt(location.hash.slice(1), 10);
+  if (n >= 1 && n <= items.length) show(n - 1);
+</script>
+</body>
+</html>

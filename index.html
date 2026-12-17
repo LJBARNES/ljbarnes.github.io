@@ -3,299 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Name · Radio Astronomy</title>
-<meta name="description" content="Personal website of Your Name, PhD researcher in radio astronomy.">
-<style>
-  /* ---------- Theme variables ---------- */
-  body.classic {
-    --bg: #fbfaf6; --text: #1f2328; --muted: #5d6470; --accent: #1d3f72;
-    --rule: #e3dfd5; --card: #ffffff; --chip: #eef1f6;
-    --font-body: Georgia, "Times New Roman", serif;
-    --font-head: Georgia, "Times New Roman", serif;
-  }
-  body.modern {
-    --bg: #ffffff; --text: #14171c; --muted: #5f6672; --accent: #0f766e;
-    --rule: #e6e8eb; --card: #f7f8f9; --chip: #e7f3f1;
-    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-head: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  body.night {
-    --bg: #0b1020; --text: #e6e9f2; --muted: #9aa3b8; --accent: #f2b84b;
-    --rule: #1f2840; --card: #121a30; --chip: #1a2442;
-    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-head: Georgia, "Times New Roman", serif;
-  }
-
-  /* ---------- Base ---------- */
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: var(--font-body); font-size: 17px; line-height: 1.65;
-    transition: background .3s, color .3s;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  h1, h2, h3 { font-family: var(--font-head); line-height: 1.25; margin: 0; }
-  h2 {
-    font-size: 1.35rem; margin: 0 0 1rem; padding-bottom: .4rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  h3 { font-size: 1.05rem; margin-bottom: .25rem; }
-  p { margin: 0 0 1rem; }
-  .muted { color: var(--muted); }
-
-  .layout { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
-
-  /* ---------- Profile / hero ---------- */
-  .profile { position: relative; text-align: center; padding: 1.5rem 0 1rem; overflow: hidden; }
-  .photo {
-    width: 128px; height: 128px; border-radius: 50%; margin: 0 auto 1rem;
-    display: grid; place-items: center; font-size: 2.2rem; font-family: var(--font-head);
-    background: var(--chip); color: var(--accent); border: 3px solid var(--card);
-    box-shadow: 0 2px 12px rgba(0,0,0,.08); position: relative; z-index: 1;
-  }
-  .profile h1 { font-size: 2.1rem; position: relative; z-index: 1; }
-  .role { margin: .35rem 0 .1rem; font-size: 1.05rem; position: relative; z-index: 1; }
-  .affil { color: var(--muted); margin: 0 0 1rem; position: relative; z-index: 1; }
-  .links { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding: 0; margin: 0; list-style: none; position: relative; z-index: 1; }
-  .links a {
-    display: inline-block; padding: .3rem .8rem; border-radius: 999px;
-    background: var(--chip); font-size: .88rem; font-family: system-ui, sans-serif;
-  }
-  .links a:hover { text-decoration: none; filter: brightness(.96); }
-  .contours { display: none; position: absolute; inset: -40px 0 auto 0; margin: auto; width: 520px; max-width: 120%; opacity: .35; z-index: 0; pointer-events: none; }
-  body.night .contours { display: block; }
-
-  /* ---------- Nav ---------- */
-  nav {
-    display: flex; flex-wrap: wrap; gap: 1.4rem; justify-content: center;
-    padding: .8rem 0; margin: 1.5rem 0 2.5rem;
-    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-    font-family: system-ui, sans-serif; font-size: .92rem;
-    position: sticky; top: 0; background: var(--bg); z-index: 5;
-  }
-  nav a { color: var(--muted); }
-  nav a:hover { color: var(--accent); text-decoration: none; }
-
-  section { margin-bottom: 3rem; scroll-margin-top: 4rem; }
-
-  /* ---------- Research ---------- */
-  .figure {
-    border: 1.5px dashed var(--rule); border-radius: 10px; background: var(--card);
-    aspect-ratio: 16 / 7; display: grid; place-items: center; text-align: center;
-    color: var(--muted); font-size: .9rem; padding: 1rem; margin: 1.25rem 0 .5rem;
-    font-family: system-ui, sans-serif;
-  }
-  .caption { font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
-  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.1rem; }
-  .card p { font-size: .93rem; margin: 0; color: var(--muted); }
-
-  /* ---------- Lists ---------- */
-  .pubs { list-style: none; padding: 0; margin: 0; }
-  .pubs li { padding: .7rem 0; border-bottom: 1px solid var(--rule); }
-  .pubs li:last-child { border-bottom: none; }
-  .pubs .title { font-weight: 600; }
-  .pubs .meta { font-size: .9rem; color: var(--muted); }
-  .tag {
-    display: inline-block; font-size: .72rem; font-family: system-ui, sans-serif;
-    padding: .05rem .5rem; border-radius: 4px; background: var(--chip); color: var(--accent);
-    margin-left: .3rem; vertical-align: 2px;
-  }
-  .timeline { display: grid; grid-template-columns: 7.5rem 1fr; gap: .55rem 1.2rem; margin: 0 0 1.5rem; }
-  .timeline dt { color: var(--muted); font-size: .9rem; font-family: system-ui, sans-serif; padding-top: .15rem; }
-  .timeline dd { margin: 0; }
-  .button {
-    display: inline-block; padding: .6rem 1.2rem; border-radius: 8px;
-    background: var(--accent); color: var(--bg); font-family: system-ui, sans-serif;
-    font-size: .92rem; font-weight: 600;
-  }
-  .button:hover { text-decoration: none; filter: brightness(1.08); }
-
-  footer {
-    border-top: 1px solid var(--rule); padding-top: 1.2rem; margin-top: 2rem;
-    font-size: .85rem; color: var(--muted); text-align: center; font-family: system-ui, sans-serif;
-  }
-
-  /* ---------- Modern: sidebar layout ---------- */
-  @media (min-width: 900px) {
-    body.modern .layout {
-      max-width: 1100px; display: grid; grid-template-columns: 280px 1fr; gap: 3.5rem;
-    }
-    body.modern .profile {
-      text-align: left; position: sticky; top: 2.5rem; align-self: start; padding-top: 0;
-    }
-    body.modern .photo { margin: 0 0 1.2rem; }
-    body.modern .profile h1 { font-size: 1.75rem; }
-    body.modern .links { flex-direction: column; align-items: flex-start; }
-    body.modern nav { justify-content: flex-start; margin-top: 0; }
-  }
-
-  /* ---------- Preview-only style picker (delete when finished) ---------- */
-  .picker {
-    position: fixed; right: 1rem; bottom: 1rem; z-index: 20;
-    background: #fff; color: #222; border: 1px solid #ddd; border-radius: 12px;
-    box-shadow: 0 6px 24px rgba(0,0,0,.15); padding: .6rem .7rem;
-    font: 13px/1.3 system-ui, sans-serif;
-  }
-  .picker span { display: block; margin: 0 0 .4rem .1rem; color: #666; }
-  .picker button {
-    font: inherit; border: 1px solid #ccc; background: #f6f6f6; border-radius: 7px;
-    padding: .3rem .7rem; cursor: pointer;
-  }
-  .picker button[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; }
-
-  @media (max-width: 560px) {
-    body { font-size: 16px; }
-    .timeline { grid-template-columns: 1fr; gap: 0 0; }
-    .timeline dd { margin-bottom: .7rem; }
-    nav { gap: 1rem; }
-  }
-</style>
+<title>Lachlan Barnes · Radio Astronomy</title>
+<meta name="description" content="Lachlan Barnes, PhD candidate in radio astronomy at Macquarie University, studying extended radio galaxies with the EMU survey.">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="classic">
+<body>
 
-<div class="layout">
-
-  <!-- ===== Profile ===== -->
-  <header class="profile">
-    <svg class="contours" viewBox="0 0 520 300" aria-hidden="true" fill="none" stroke="var(--accent)">
-      <ellipse cx="160" cy="150" rx="40" ry="22" stroke-width="1.4"/>
-      <ellipse cx="160" cy="150" rx="70" ry="40" stroke-width="1.2"/>
-      <ellipse cx="165" cy="150" rx="105" ry="62" stroke-width="1"/>
-      <ellipse cx="360" cy="150" rx="36" ry="20" stroke-width="1.4"/>
-      <ellipse cx="360" cy="150" rx="64" ry="38" stroke-width="1.2"/>
-      <ellipse cx="355" cy="150" rx="98" ry="60" stroke-width="1"/>
-      <ellipse cx="260" cy="150" rx="230" ry="110" stroke-width=".8"/>
-    </svg>
-    <div class="photo" aria-label="Profile photo placeholder">YN</div>
-    <h1>Your Name</h1>
-    <p class="role">PhD Candidate · Radio Astronomy</p>
-    <p class="affil">Your University, Sydney, Australia</p>
-    <ul class="links">
-      <li><a href="mailto:you@example.edu">Email</a></li>
-      <li><a href="#">ORCID</a></li>
-      <li><a href="#">NASA ADS</a></li>
-      <li><a href="#">Google Scholar</a></li>
-      <li><a href="#">GitHub</a></li>
-    </ul>
-  </header>
-
-  <main>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#talks">Talks</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
+<!-- ===== Navigation (same on every page; 'active' marks the current page) ===== -->
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Lachlan Barnes</a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
+      <a href="gallery.html">Gallery</a>
     </nav>
+  </div>
+</header>
 
-    <!-- ===== About ===== -->
-    <section id="about">
-      <h2>About</h2>
-      <p>I'm a PhD candidate studying radio galaxies with the Evolutionary Map of the Universe (EMU) survey. My work focuses on working out which galaxy is responsible for each radio source in the sky, so that radio catalogues can be used to study how galaxies and their black holes evolve.</p>
-      <p class="muted">[Placeholder text: replace with two or three sentences about you, your supervisors, and what you're interested in.]</p>
-    </section>
-
-    <!-- ===== Research ===== -->
-    <section id="research">
-      <h2>Research</h2>
-      <p>Radio surveys detect millions of sources, but a single radio galaxy can appear as several separate blobs of emission. Before we can do science with these catalogues we need to group those pieces together and identify the host galaxy, often seen in infrared images.</p>
-      <div class="figure">Your figure here, e.g. radio contours overlaid on an infrared image of a host galaxy</div>
-      <p class="caption">Figure caption: a short description of what the reader is looking at.</p>
-
-      <div class="cards">
-        <div class="card">
-          <h3>Host identification</h3>
-          <p>Associating radio islands and components with their infrared host galaxies.</p>
-        </div>
-        <div class="card">
-          <h3>EMU catalogues</h3>
-          <p>Building and validating radio source catalogues in the G09 field.</p>
-        </div>
-        <div class="card">
-          <h3>Project three</h3>
-          <p>A one-line summary of another project or collaboration.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Publications ===== -->
-    <section id="publications">
-      <h2>Publications</h2>
-      <p class="muted">Full list on <a href="#">NASA ADS</a>.</p>
-      <ol class="pubs">
-        <li>
-          <div class="title">Title of your first-author paper goes here <span class="tag">First author</span></div>
-          <div class="meta"><strong>Name, Y.</strong>, Coauthor, A., Coauthor, B. · <em>Journal</em>, 2026 · <a href="#">arXiv</a> · <a href="#">ADS</a></div>
-        </li>
-        <li>
-          <div class="title">Title of a survey or collaboration paper</div>
-          <div class="meta">Lead, A., …, <strong>Name, Y.</strong>, et al. · <em>Journal</em>, 2025 · <a href="#">ADS</a></div>
-        </li>
-        <li>
-          <div class="title">Title of another paper <span class="tag">In prep</span></div>
-          <div class="meta"><strong>Name, Y.</strong>, et al. · in preparation</div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ===== Talks ===== -->
-    <section id="talks">
-      <h2>Talks &amp; Posters</h2>
-      <dl class="timeline">
-        <dt>Dec 2026</dt><dd>Talk title, <span class="muted">Conference name, City</span></dd>
-        <dt>Jul 2026</dt><dd>Poster title, <span class="muted">Meeting name, City</span></dd>
-        <dt>Feb 2026</dt><dd>Seminar title, <span class="muted">Institute, City</span></dd>
-      </dl>
-    </section>
-
-    <!-- ===== CV ===== -->
-    <section id="cv">
-      <h2>CV</h2>
-      <h3>Education</h3>
-      <dl class="timeline">
-        <dt>2023–present</dt><dd>PhD in Astrophysics, <span class="muted">Your University</span></dd>
-        <dt>2022</dt><dd>BSc (Honours), <span class="muted">University name</span></dd>
-      </dl>
-      <h3>Awards &amp; funding</h3>
-      <dl class="timeline">
-        <dt>2023</dt><dd>Scholarship or award name</dd>
-      </dl>
-      <a class="button" href="cv.pdf">Download full CV (PDF)</a>
-    </section>
-
-    <!-- ===== Contact ===== -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>The best way to reach me is by email at <a href="mailto:you@example.edu">you@example.edu</a>.</p>
-      <p class="muted">School of Physics, Your University, Sydney NSW, Australia</p>
-    </section>
-
-    <footer>
-      © 2026 Your Name · Last updated December 2026
-    </footer>
-  </main>
+<!-- ===== Hero: four radio galaxies slowly fade in and out ===== -->
+<div class="hero">
+  <div class="hero-slides" aria-hidden="true">
+    <div style="background-image:url('images/J011625-472241.jpg')"></div>
+    <div style="background-image:url('images/J192605-574017.jpg')"></div>
+    <div style="background-image:url('images/J235904-605458.jpg')"></div>
+    <div style="background-image:url('images/J164416-771550.jpg')"></div>
+  </div>
+  <div class="hero-content">
+    <div class="wrap">
+      <h1>Lachlan Barnes</h1>
+      <p class="role">PhD Candidate · Radio Astronomy</p>
+      <p class="affil">Macquarie University, Sydney, Australia</p>
+      <ul class="links">
+        <li><a href="mailto:lachlan.barnes@mq.edu.au">Email</a></li>
+        <!-- TODO: replace each "#" with your real profile address -->
+        <li><a href="#">ORCID</a></li>
+        <li><a href="#">NASA ADS</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="cv.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+  </div>
+  <a class="hero-caption" href="gallery.html">Radio galaxies from EMU · see the gallery →</a>
 </div>
 
-<!-- Preview-only style picker: delete this block once a style is chosen -->
-<div class="picker" role="group" aria-label="Preview style">
-  <span>Preview style</span>
-  <button data-theme="classic" aria-pressed="true">Classic</button>
-  <button data-theme="modern" aria-pressed="false">Modern</button>
-  <button data-theme="night" aria-pressed="false">Night sky</button>
-</div>
-<script>
-  document.querySelectorAll('.picker button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.body.className = b.dataset.theme;
-      document.querySelectorAll('.picker button').forEach(function (x) {
-        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-      });
-    });
-  });
-</script>
+<main class="wrap">
+
+  <!-- ===== About ===== -->
+  <section id="about">
+    <h2>About me</h2>
+    <p>I'm a PhD candidate at Macquarie University in Sydney, supervised by Prof. Andrew Hopkins. I study <strong>extended radio galaxies</strong>: enormous structures of radio emission powered by supermassive black holes at the centres of galaxies, which can stretch far beyond the galaxy itself.</p>
+    <p>My work uses the <strong>Evolutionary Map of the Universe (EMU)</strong> survey from the ASKAP telescope, combined with optical and infrared imaging. I develop ways to find these sources, measure their shapes, and link them to the galaxies that host them, so they can be used to understand how black holes shape their surroundings.</p>
+  </section>
+
+  <!-- ===== Explore ===== -->
+  <section id="explore">
+    <h2>Explore</h2>
+    <div class="cards">
+      <a class="card" href="research.html">
+        <h3>Research</h3>
+        <p>What radio galaxies are, and how I detect and classify them in EMU.</p>
+        <span class="more">Read more →</span>
+      </a>
+      <a class="card" href="publications.html">
+        <h3>Publications</h3>
+        <p>Papers on source finding, radio morphology and radio galaxies in clusters.</p>
+        <span class="more">See papers →</span>
+      </a>
+      <a class="card" href="cv.html">
+        <h3>CV</h3>
+        <p>Education, awards, research experience, teaching and skills.</p>
+        <span class="more">View CV →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== News: add new items at the top ===== -->
+  <section id="news">
+    <h2>Recent news</h2>
+    <dl class="timeline">
+      <dt>Nov 2026</dt><dd>Seminar at the Interferometry and Low-Frequency meetings series.</dd>
+      <dt>Jul 2026</dt><dd>Research visit and seminar at Bochum University, Germany, and attended the AGN Feedback Across All Scales (AGN FAAST) workshop.</dd>
+      <dt>Jun–Jul 2026</dt><dd>Poster at the European Astronomical Society (EAS) General Meeting.</dd>
+      <dt>Apr 2026</dt><dd>Awarded a Macquarie University Postgraduate Research Fund (PGRF) grant for international collaboration and travel.</dd>
+      <dt>2026</dt><dd>Published <a href="https://doi.org/10.1017/pasa.2026.10178"><em>Extended radio galaxies in EMU: A comparative look at source-finding techniques</em></a> in PASA.</dd>
+    </dl>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email me at <a href="mailto:lachlan.barnes@mq.edu.au">lachlan.barnes@mq.edu.au</a>.</p>
+    <p class="muted">Macquarie University, Sydney NSW, Australia</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lachlan Barnes</span>
+    <span>Last updated December 2026</span>
+  </div>
+</footer>
+
 </body>
 </html>
