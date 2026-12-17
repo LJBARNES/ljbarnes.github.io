@@ -33,30 +33,8 @@
   <section>
     <p>Each image shows <span style="color:var(--accent)">radio emission</span> (orange through purple, brightest in yellow) overlaid on optical imaging from the DESI Legacy Surveys. The radio light traces jets and lobes powered by a supermassive black hole. The host galaxy usually sits between them. Click an image to enlarge it.</p>
 
-    <!-- To add an image: put it in /images and copy one <button> block.
-         data-full = big image, data-name = label, data-text = caption -->
-    <div class="gallery">
-      <button data-full="images/J011625-472241.jpg" data-name="J011625-472241"
-              data-text="A bent radio galaxy: a bright jet leads to a lobe below, with a second lobe to the upper right.">
-        <img src="images/J011625-472241-thumb.jpg" alt="Radio galaxy J011625-472241" loading="lazy">
-        <span class="cap">J011625-472241</span>
-      </button>
-      <button data-full="images/J164416-771550.jpg" data-name="J164416-771550"
-              data-text="A bright core with jets and lobes extending to the north and south.">
-        <img src="images/J164416-771550-thumb.jpg" alt="Radio galaxy J164416-771550" loading="lazy">
-        <span class="cap">J164416-771550</span>
-      </button>
-      <button data-full="images/J192605-574017.jpg" data-name="J192605-574017"
-              data-text="Bright inner structure surrounded by faint, curving outer emission.">
-        <img src="images/J192605-574017-thumb.jpg" alt="Radio galaxy J192605-574017" loading="lazy">
-        <span class="cap">J192605-574017</span>
-      </button>
-      <button data-full="images/J235904-605458.jpg" data-name="J235904-605458"
-              data-text="Compact bright ends joined by a broad bridge of faint emission stretching across the field.">
-        <img src="images/J235904-605458-thumb.jpg" alt="Radio galaxy J235904-605458" loading="lazy">
-        <span class="cap">J235904-605458</span>
-      </button>
-    </div>
+    <!-- The images here come from images.js. Edit that file to add or remove images. -->
+    <div class="gallery" id="gallery"></div>
   </section>
 
   <section>
@@ -80,7 +58,18 @@
   </div>
 </footer>
 
+<script src="images.js"></script>
 <script>
+  var grid = document.getElementById('gallery');
+  GALLERY.forEach(function (img) {
+    var b = document.createElement('button');
+    b.dataset.full = 'images/' + img.name + '.jpg';
+    b.dataset.name = img.name;
+    b.dataset.text = img.caption;
+    b.innerHTML = '<img src="images/' + img.name + '-thumb.jpg" alt="Radio galaxy ' + img.name + '" loading="lazy">' +
+                  '<span class="cap">' + img.name + '</span>';
+    grid.appendChild(b);
+  });
   var items = Array.prototype.slice.call(document.querySelectorAll('.gallery button'));
   var box = document.getElementById('lightbox'), current = 0;
   function show(i) {

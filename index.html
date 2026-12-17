@@ -23,14 +23,9 @@
   </div>
 </header>
 
-<!-- ===== Hero: four radio galaxies slowly fade in and out ===== -->
+<!-- ===== Hero: cycles through every image listed in images.js ===== -->
 <div class="hero">
-  <div class="hero-slides" aria-hidden="true">
-    <div style="background-image:url('images/J011625-472241.jpg')"></div>
-    <div style="background-image:url('images/J192605-574017.jpg')"></div>
-    <div style="background-image:url('images/J235904-605458.jpg')"></div>
-    <div style="background-image:url('images/J164416-771550.jpg')"></div>
-  </div>
+  <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
   <div class="hero-content">
     <div class="wrap">
       <h1>Lachlan Barnes</h1>
@@ -42,11 +37,10 @@
         <li><a href="#">ORCID</a></li>
         <li><a href="#">NASA ADS</a></li>
         <li><a href="#">GitHub</a></li>
-        <li><a href="cv.pdf">CV (PDF)</a></li>
       </ul>
     </div>
   </div>
-  <a class="hero-caption" href="gallery.html">Radio galaxies from EMU · see the gallery →</a>
+  <a class="hero-caption" href="gallery.html"><span id="hero-name">Radio galaxies from EMU</span> · see the gallery →</a>
 </div>
 
 <main class="wrap">
@@ -108,5 +102,36 @@
   </div>
 </footer>
 
+<script src="images.js"></script>
+<script>
+  // Home-page slideshow: shows each image from images.js in turn.
+  var SECONDS_PER_IMAGE = 7;
+  var box = document.getElementById('hero-slides');
+  var label = document.getElementById('hero-name');
+  var slides = GALLERY.map(function (img) {
+    var d = document.createElement('div');
+    d.dataset.src = 'images/' + img.name + '.jpg';
+    d.dataset.name = img.name;
+    box.appendChild(d);
+    return d;
+  });
+  function load(d) { if (!d.style.backgroundImage) d.style.backgroundImage = "url('" + d.dataset.src + "')"; }
+  var i = 0;
+  function show(n) {
+    slides.forEach(function (d) { d.classList.remove('show'); });
+    var d = slides[n];
+    load(d);
+    load(slides[(n + 1) % slides.length]);   // fetch the next one early so it fades in smoothly
+    d.classList.add('show');
+    label.textContent = d.dataset.name;
+  }
+  if (slides.length) {
+    show(0);
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still && slides.length > 1) {
+      setInterval(function () { i = (i + 1) % slides.length; show(i); }, SECONDS_PER_IMAGE * 1000);
+    }
+  }
+</script>
 </body>
 </html>

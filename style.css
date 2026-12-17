@@ -63,25 +63,28 @@ section { margin-bottom: 3.5rem; scroll-margin-top: 5rem; }
   position: relative; min-height: 78vh; display: flex; align-items: center;
   overflow: hidden;
 }
+/* The slideshow box: square, on the right, with a thin soft fade on all four edges.
+   Change 5% / 95% below to make the fade thicker or thinner. */
 .hero-slides {
-  position: absolute; top: 0; bottom: 0; right: 0; width: 62%;
+  position: absolute; top: 8%; height: 84%; right: 5%; aspect-ratio: 1 / 1;
+  max-width: 56%; overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
+          mask-composite: intersect;
 }
 .hero-slides div {
-  position: absolute; inset: 0; background-size: contain; background-repeat: no-repeat;
-  background-position: right center; opacity: 0; animation: heroFade 32s infinite;
-  -webkit-mask-image: radial-gradient(closest-side at 62% 50%, #000 62%, transparent 100%);
-          mask-image: radial-gradient(closest-side at 62% 50%, #000 62%, transparent 100%);
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  opacity: 0; transform: scale(1);
+  transition: opacity 1.8s ease, transform 9s linear;
 }
-.hero-slides div:nth-child(1) { animation-delay: -3s; }
-.hero-slides div:nth-child(2) { animation-delay: 5s; }
-.hero-slides div:nth-child(3) { animation-delay: 13s; }
-.hero-slides div:nth-child(4) { animation-delay: 21s; }
-@keyframes heroFade {
-  0%   { opacity: 0; transform: scale(1.0); }
-  6%   { opacity: 1; }
-  25%  { opacity: 1; }
-  32%  { opacity: 0; transform: scale(1.06); }
-  100% { opacity: 0; }
+.hero-slides div.show { opacity: 1; transform: scale(1.05); }
+@media (max-width: 760px) {
+  .hero-slides { top: 0; height: 100%; right: 0; max-width: none; width: 100%; opacity: .4; }
 }
 .hero { background: var(--bg); }
 .hero::after {
@@ -256,8 +259,7 @@ footer .wrap {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-slides div { animation: none; }
-  .hero-slides div:first-child { opacity: 1; }
+  .hero-slides div { transition: none; transform: none !important; }
   .pin .dot { animation: none; }
   html { scroll-behavior: auto; }
 }
