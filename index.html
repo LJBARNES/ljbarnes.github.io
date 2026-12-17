@@ -23,9 +23,9 @@
   </div>
 </header>
 
-<!-- ===== Hero: cycles through every image listed in images.js ===== -->
+<!-- ===== Banner: animated radio jet (jet.js) with name on top ===== -->
 <div class="hero">
-  <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
+  <canvas class="jet-canvas" data-core="0.5" aria-hidden="true"></canvas>
   <div class="hero-content">
     <div class="wrap">
       <h1>Lachlan J. Barnes</h1>
@@ -40,16 +40,23 @@
       </ul>
     </div>
   </div>
-  <a class="hero-caption" href="gallery.html"><span id="hero-name">Radio galaxies from EMU</span> · see the gallery →</a>
 </div>
 
 <main class="wrap">
 
-  <!-- ===== About ===== -->
+  <!-- ===== About, with the slideshow (cycles through images.js) ===== -->
   <section id="about">
     <h2>About me</h2>
-    <p>I'm a PhD candidate at Macquarie University in Sydney, supervised by Prof. Andrew Hopkins. I study <strong>extended radio galaxies</strong>: enormous structures of radio emission powered by supermassive black holes at the centres of galaxies, which can stretch far beyond the galaxy itself.</p>
+    <div class="about-split">
+      <div>
+        <p>I'm a PhD candidate at Macquarie University in Sydney, supervised by Prof. Andrew Hopkins. I study <strong>extended radio galaxies</strong>: enormous structures of radio emission powered by supermassive black holes at the centres of galaxies, which can stretch far beyond the galaxy itself.</p>
     <p>My work uses the <a href="research.html#emu"><strong>Evolutionary Map of the Universe (EMU)</strong></a> survey from the ASKAP telescope, combined with optical and infrared imaging. I develop ways to find these sources, measure their shapes, and link them to the galaxies that host them, so they can be used to understand how black holes shape their surroundings.</p>
+      </div>
+      <figure class="slideshow">
+        <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
+        <figcaption><a href="gallery.html"><span id="hero-name">Radio galaxies from EMU</span> · see the gallery →</a></figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- ===== Explore ===== -->
@@ -112,15 +119,16 @@
 </footer>
 
 <script src="images.js"></script>
+<script src="jet.js"></script>
 <script>
   // Home-page slideshow: shows each image from images.js in turn.
-  var SECONDS_PER_IMAGE = 7;
+  var SECONDS_PER_IMAGE = 4;
   var box = document.getElementById('hero-slides');
   var label = document.getElementById('hero-name');
   var slides = GALLERY.map(function (img) {
     var d = document.createElement('div');
     d.dataset.src = 'images/' + img.name + '.jpg';
-    d.dataset.name = img.name;
+    d.dataset.name = img.label || img.name;
     box.appendChild(d);
     return d;
   });

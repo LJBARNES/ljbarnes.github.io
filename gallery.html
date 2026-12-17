@@ -22,7 +22,7 @@
 </header>
 
 <div class="banner">
-  <div class="banner-img" style="background-image:url('images/J011625-472241.jpg'); background-position: center 30%;"></div>
+  <canvas class="jet-canvas" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Gallery</h1>
     <p>Radio galaxies from the EMU survey</p>
@@ -64,10 +64,10 @@
   GALLERY.forEach(function (img) {
     var b = document.createElement('button');
     b.dataset.full = 'images/' + img.name + '.jpg';
-    b.dataset.name = img.name;
+    b.dataset.name = img.label || img.name;
     b.dataset.text = img.caption;
     b.innerHTML = '<img src="images/' + img.name + '-thumb.jpg" alt="Radio galaxy ' + img.name + '" loading="lazy">' +
-                  '<span class="cap">' + img.name + '</span>';
+                  '<span class="cap">' + (img.label || img.name) + '</span>';
     grid.appendChild(b);
   });
   var items = Array.prototype.slice.call(document.querySelectorAll('.gallery button'));
@@ -97,5 +97,6 @@
   var n = parseInt(location.hash.slice(1), 10);
   if (n >= 1 && n <= items.length) show(n - 1);
 </script>
+<script src="jet.js"></script>
 </body>
 </html>
