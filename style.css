@@ -243,6 +243,29 @@ a.card .more { color: var(--accent); font-size: .9rem; margin-top: .6rem; displa
 .lb-prev { left: 1rem; top: 50%; }
 .lb-next { right: 1rem; top: 50%; }
 
+/* ---------- EMU section and logos ---------- */
+.logo-card {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #f4f6fb; border-radius: 14px; padding: 1.2rem 1.4rem;
+  transition: transform .2s;
+}
+.logo-card:hover { transform: translateY(-2px); }
+.split .logo-card img { width: 100%; max-width: 300px; }
+.logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 3rem; }
+.logo-row img { width: auto; max-width: 100%; }
+.logo-row .logo-card { padding: .9rem 1.2rem; }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.8rem 0; }
+.facts > div { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 1rem 1.1rem; }
+.fact-num { display: block; font-family: var(--font-head); font-size: 2rem; color: var(--accent); line-height: 1.1; }
+.fact-label { color: var(--muted); font-size: .92rem; }
+@media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+
+.feature { margin: 0 0 1rem; }
+.feature img { border-radius: 12px; border: 1px solid var(--rule); width: 100%; }
+.feature figcaption { color: var(--muted); font-size: .9rem; margin-top: .7rem; }
+.feature figcaption strong { color: var(--text); }
+
 /* ---------- Footer ---------- */
 footer { border-top: 1px solid var(--rule); background: var(--bg-2); }
 footer .wrap {
