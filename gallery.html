@@ -25,13 +25,13 @@
   <div class="banner-img" style="background-image:url('images/J011625-472241.jpg'); background-position: center 30%;"></div>
   <div class="wrap">
     <h1>Gallery</h1>
-    <p>Radio galaxies from the EMU survey</p>
+    <p>The radio sky from the EMU survey</p>
   </div>
 </div>
 
 <main class="wrap">
   <section>
-    <p>Each image shows <span style="color:var(--accent)">radio emission</span> (orange through purple, brightest in yellow) overlaid on optical imaging from the DESI Legacy Surveys. The radio light traces jets and lobes powered by a supermassive black hole. The host galaxy usually sits between them. Click an image to enlarge it.</p>
+    <p>Each image shows <span style="color:var(--accent)">radio emission</span> (orange through purple, brightest in yellow) overlaid on optical imaging from the DESI Legacy Surveys. In radio galaxies, the radio light traces jets and lobes powered by a supermassive black hole, with the host galaxy usually sitting between them. In galaxies like M83, it traces star formation instead. Click an image to enlarge it.</p>
 
     <!-- The images here come from images.js. Edit that file to add or remove images. -->
     <div class="gallery" id="gallery"></div>
@@ -93,9 +93,9 @@
     if (e.key === 'ArrowLeft') show(current - 1);
     if (e.key === 'ArrowRight') show(current + 1);
   });
-  // Links like gallery.html#2 (from the Research page) open that image straight away
-  var n = parseInt(location.hash.slice(1), 10);
-  if (n >= 1 && n <= items.length) show(n - 1);
+  // Links like gallery.html#J011625-472241 open that image straight away
+  var want = decodeURIComponent(location.hash.slice(1));
+  GALLERY.forEach(function (img, k) { if (want && img.name === want) show(k); });
 </script>
 </body>
 </html>
