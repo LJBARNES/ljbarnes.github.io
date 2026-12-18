@@ -23,33 +23,63 @@
   </div>
 </header>
 
-<!-- ===== Hero: cycles through every image listed in images.js ===== -->
-<div class="hero">
-  <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
-  <div class="hero-content">
-    <div class="wrap">
+<!-- ===== Intro: name + about on the left, slideshow on the right ===== -->
+<div class="intro">
+  <div class="intro-text">
+    <div>
       <h1>Lachlan J. Barnes</h1>
       <p class="role">PhD Candidate · Radio Astronomy</p>
       <p class="affil">Macquarie University, Sydney, Australia</p>
       <ul class="links">
         <li><a href="mailto:lachlan.barnes3@hdr.mq.edu.au">Email</a></li>
-        <!-- TODO: replace each "#" with your real profile address -->
-        <li><a href="#">ORCID</a></li>
-        <li><a href="#">NASA ADS</a></li>
-        <li><a href="#">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0008-8513-0619">ORCID</a></li>
+        <li><a href="https://scholar.google.com/citations?user=mcGRTFDaHqoC&amp;hl=en">Google Scholar</a></li>
       </ul>
     </div>
+    <div class="intro-about">
+      <p>I'm a PhD candidate at Macquarie University in Sydney, supervised by Prof. Andrew Hopkins. I study <strong>extended radio galaxies</strong>: enormous structures of radio emission powered by supermassive black holes at the centres of galaxies, which can stretch far beyond the galaxy itself.</p>
+      <p>My work uses the <a href="research.html#emu"><strong>Evolutionary Map of the Universe (EMU)</strong></a> survey from the ASKAP telescope, combined with optical and infrared imaging. I develop ways to find these sources, measure their shapes, and link them to the galaxies that host them, so they can be used to understand how black holes shape their surroundings.</p>
+    </div>
   </div>
-  <a class="hero-caption" href="gallery.html"><span id="hero-name">Radio galaxies from EMU</span> · see the gallery →</a>
+
+  <!-- Slideshow: cycles through every image listed in images.js -->
+  <figure class="slideshow">
+    <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
+    <figcaption><a href="gallery.html"><span id="hero-name">Radio galaxies from EMU</span> · see the gallery →</a></figcaption>
+  </figure>
 </div>
 
-<main class="wrap">
+<main class="wrap wide">
 
-  <!-- ===== About ===== -->
-  <section id="about">
-    <h2>About me</h2>
-    <p>I'm a PhD candidate at Macquarie University in Sydney, supervised by Prof. Andrew Hopkins. I study <strong>extended radio galaxies</strong>: enormous structures of radio emission powered by supermassive black holes at the centres of galaxies, which can stretch far beyond the galaxy itself.</p>
-    <p>My work uses the <a href="research.html#emu"><strong>Evolutionary Map of the Universe (EMU)</strong></a> survey from the ASKAP telescope, combined with optical and infrared imaging. I develop ways to find these sources, measure their shapes, and link them to the galaxies that host them, so they can be used to understand how black holes shape their surroundings.</p>
+  <!-- ===== Featured research: first-author papers ===== -->
+  <section id="featured">
+    <h2>Featured research</h2>
+    <div class="featured">
+      <article class="feature-card">
+        <a class="fig" href="https://doi.org/10.1017/pasa.2026.10178">
+          <img src="images/featured-source-finding.png" alt="Venn diagram showing how many radio sources each of three source finders detected, and how many they had in common">
+        </a>
+        <div class="body">
+          <span class="kicker">First author · PASA 2026</span>
+          <h3><a href="https://doi.org/10.1017/pasa.2026.10178">Extended radio galaxies in EMU: A comparative look at source-finding techniques</a></h3>
+          <p>I compared three methods for finding extended radio galaxies in the EMU G09 field: DRAGN Hunter, coarse-grained complexity and RG-CAT. Only 375 sources were picked up by all three, showing how strongly the choice of method shapes the sample we end up studying.</p>
+          <a class="more" href="https://doi.org/10.1017/pasa.2026.10178">Read the paper →</a>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <a class="fig" href="https://doi.org/10.1017/pasa.2025.10067">
+          <img src="images/featured-morphology.jpg" alt="Four example radio sources, each labelled with its morphology measurements">
+        </a>
+        <div class="body">
+          <span class="kicker">First author · PASA 2025</span>
+          <h3><a href="https://doi.org/10.1017/pasa.2025.10067">Quantifying radio source morphology</a></h3>
+          <p>I developed a set of image-based measurements that describe the shapes of extended radio sources with numbers rather than by eye. I applied them to the EMU Pilot Survey and the 3CRR catalogue to explore how diverse these shapes are and how resolution affects what we measure.</p>
+          <a class="more" href="https://doi.org/10.1017/pasa.2025.10067">Read the paper →</a>
+        </div>
+      </article>
+    </div>
+    <p class="small" style="margin-top:1rem"><a href="publications.html">All publications →</a></p>
   </section>
 
   <!-- ===== Explore ===== -->
@@ -72,18 +102,6 @@
         <span class="more">View CV →</span>
       </a>
     </div>
-  </section>
-
-  <!-- ===== News: add new items at the top ===== -->
-  <section id="news">
-    <h2>Recent news</h2>
-    <dl class="timeline">
-      <dt>Nov 2026</dt><dd>Seminar at the Interferometry and Low-Frequency meetings series.</dd>
-      <dt>Jul 2026</dt><dd>Research visit and seminar at Bochum University, Germany, and attended the AGN Feedback Across All Scales (AGN FAAST) workshop.</dd>
-      <dt>Jun–Jul 2026</dt><dd>Poster at the European Astronomical Society (EAS) General Meeting.</dd>
-      <dt>Apr 2026</dt><dd>Awarded a Macquarie University Postgraduate Research Fund (PGRF) grant for international collaboration and travel.</dd>
-      <dt>2026</dt><dd>Published <a href="https://doi.org/10.1017/pasa.2026.10178"><em>Extended radio galaxies in EMU: A comparative look at source-finding techniques</em></a> in PASA.</dd>
-    </dl>
   </section>
 
   <!-- ===== Affiliations ===== -->
